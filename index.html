@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paolo Pala | Giornalista Musicale &amp; Autore</title>
-  <meta name="description" content="Paolo Pala: giornalista musicale, storyteller e scrittore. Collabora con RSI – Radiotelevisione svizzera e Music Attitude, curatore di MusicSoundsBetter e autore di narrativa e saggistica.">
+  <title>Paolo Pala | Music Journalist &amp; Author</title>
+  <meta name="description" content="Paolo Pala: giornalista musicale, storyteller e autore. Collabora con RSI e Music Attitude, autore di narrativa gotica e saggistica rock.">
   
   <script type="application/ld+json">
   {
@@ -12,170 +12,276 @@
     "@type": "Person",
     "name": "Paolo Pala",
     "url": "https://github.io",
-    "jobTitle": "Music Journalist, Storyteller & Author",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Abano Terme",
-      "addressCountry": "IT"
-    },
+    "image": "https://musicattitude.it",
+    "jobTitle": "Music Journalist & Author",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abano Terme", "addressCountry": "IT" },
     "email": "mailto:impaolopala@gmail.com",
-    "worksFor": [
-      {
-        "@type": "Organization",
-        "name": "RSI – Radiotelevisione svizzera",
-        "url": "https://www.rsi.ch/cultura/musica/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Music Attitude",
-        "url": "https://www.musicattitude.it/author/paolo-pala/"
-      }
-    ],
     "sameAs": [
       "https://linktr.ee",
       "https://muckrack.com",
       "https://instagram.com",
-      "https://www.musicattitude.it/author/paolo-pala/",
-      "https://github.com"
+      "https://musicattitude.it",
+      "https://rsi.ch"
     ]
   }
   </script>
 
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #e11d48;
-      --border: #272b36;
+      --bg: #090a0f;
+      --surface: #12151e;
+      --surface-hover: #191d29;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f43f5e;
+      --accent-glow: rgba(244, 63, 94, 0.25);
+      --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, #1c101b 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      line-height: 1.65;
+      padding: 2.5rem 1rem;
+      min-height: 100vh;
     }
     .container {
-      max-width: 700px;
+      max-width: 760px;
       margin: 0 auto;
-      background: var(--card);
+      background: rgba(18, 21, 30, 0.85);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 24px;
       padding: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
     }
-    .badge {
-      display: inline-block;
-      background: rgba(225, 29, 72, 0.15);
-      color: #fb7185;
-      font-size: 0.78rem;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .pill {
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-    h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
-    .subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.5rem; }
-    p { margin-bottom: 1.1rem; color: #d1d5db; }
-    h2 {
-      font-size: 1rem;
-      text-transform: uppercase;
       letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--bg);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
       color: var(--muted);
-      margin: 2rem 0 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: 0.35rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+    }
+    .bio p {
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fda4af;
+      margin: 2.2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.9rem;
     }
-    .card-link {
-      display: block;
-      background: var(--bg);
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 1rem 1.2rem;
-      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      border-radius: 14px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      transition: 0.2s;
+      transition: all 0.2s ease;
     }
-    .card-link:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-link span {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 0.2rem;
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -10px var(--accent-glow);
     }
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--border);
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title::after {
+      content: "↗";
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .card-desc {
       font-size: 0.85rem;
       color: var(--muted);
-      text-align: center;
+      margin-top: 0.35rem;
     }
-    footer a { color: #fb7185; text-decoration: none; }
+    footer {
+      margin-top: 2.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: #fda4af; text-decoration: none; font-weight: 600; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="it"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    body.en a.card[data-lang="en"] { display: flex; }
   </style>
 </head>
 <body>
   <main class="container">
-    <span class="badge">Music Journalist &amp; Author</span>
-    <h1>Paolo Pala</h1>
-    <p class="subtitle">Giornalista musicale, storyteller e autore attivo tra Italia e Svizzera.</p>
-    
-    <p>Racconto i concerti, la storia del rock, il metal, il pop e l'elettronica con uno sguardo narrativo diretto, lontano dalle formule accademiche, per far emergere l'anima dietro ai dischi e ai palchi.</p>
-    <p>Scrivo approfondimenti, interviste e reportage live per <strong>RSI – Radiotelevisione svizzera</strong> e <strong>Music Attitude</strong>, oltre a lavorare nel dietro le quinte dei grandi eventi dal vivo.</p>
+    <div class="top-bar">
+      <span class="pill">Music Storyteller &amp; Author</span>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
 
-    <h2>Portfolio &amp; Canali</h2>
+    <div class="hero">
+      <img src="https://musicattitude.it" alt="Paolo Pala" class="avatar">
+      <div>
+        <h1>Paolo Pala</h1>
+        <p class="tagline" data-lang="it">Giornalista musicale, storyteller e scrittore tra Italia e Svizzera.</p>
+        <p class="tagline" data-lang="en">Music journalist, storyteller, and author based between Italy and Switzerland.</p>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Rock &amp; Metal</span>
+      <span class="tag">Live Reports</span>
+      <span class="tag">Pop &amp; Electronic</span>
+      <span class="tag">Music History</span>
+      <span class="tag">Gothic Fiction</span>
+    </div>
+
+    <div class="bio">
+      <p data-lang="it">Non scrivo solo di musica: racconto storie. Dai grandi palchi internazionali alla storia del rock, seguo concerti, festival e uscite discografiche con uno sguardo narrativo diretto, lontano dalle formule accademiche.</p>
+      <p data-lang="it">Collaboro regolarmente con <strong>RSI – Radiotelevisione svizzera</strong> e <strong>Music Attitude</strong>, curo il progetto divulgativo <em>MusicSoundsBetter</em> e lavoro dietro le quinte dei principali eventi live.</p>
+
+      <p data-lang="en">I don't just write about music—I tell stories. From major live stages to rock history, I cover concerts, festivals, and album releases with a direct, narrative voice free from academic clichés.</p>
+      <p data-lang="en">I regularly contribute to <strong>RSI – Swiss Broadcasting Corporation</strong> and <strong>Music Attitude</strong>, curate the <em>MusicSoundsBetter</em> community, and work backstage at major live music events.</p>
+    </div>
+
+    <h2>
+      <span data-lang="it">Giornalismo &amp; Canali</span>
+      <span data-lang="en">Journalism &amp; Channels</span>
+    </h2>
     <div class="grid">
-      <a href="https://www.musicattitude.it/author/paolo-pala/" class="card-link" target="_blank" rel="noopener">
-        I miei articoli su Music Attitude
-        <span>Recensioni live, interviste ed editoriali firmati da me</span>
+      <a href="https://musicattitude.it" class="card" target="_blank" rel="noopener">
+        <div class="card-title">Music Attitude</div>
+        <div class="card-desc" data-lang="it">Tutti i miei live report, interviste ed editoriali</div>
+        <div class="card-desc" data-lang="en">My live reports, interviews, and music editorials</div>
       </a>
-      <a href="https://www.rsi.ch/cultura/musica/" class="card-link" target="_blank" rel="noopener">
-        RSI – Cultura &amp; Musica
-        <span>Speciali e approfondimenti musicali per la radio svizzera</span>
+      <a href="https://rsi.ch" class="card" target="_blank" rel="noopener">
+        <div class="card-title">RSI – Cultura &amp; Musica</div>
+        <div class="card-desc" data-lang="it">Speciali e approfondimenti per la radio svizzera</div>
+        <div class="card-desc" data-lang="en">Features and music stories for Swiss public media</div>
       </a>
-      <a href="https://linktr.ee" class="card-link" target="_blank" rel="noopener">
-        Linktree Ufficiale
-        <span>Tutti gli articoli RSI, Music Attitude e link rapidi</span>
+      <a href="https://muckrack.com" class="card" target="_blank" rel="noopener">
+        <div class="card-title">Muck Rack</div>
+        <div class="card-desc" data-lang="it">Portfolio giornalistico verificato e rassegna</div>
+        <div class="card-desc" data-lang="en">Verified press portfolio and article archive</div>
       </a>
-      <a href="https://muckrack.com" class="card-link" target="_blank" rel="noopener">
-        Muck Rack
-        <span>Rassegna stampa e profilo giornalistico verificato</span>
+      <a href="https://instagram.com" class="card" target="_blank" rel="noopener">
+        <div class="card-title">MusicSoundsBetter (@musiksb)</div>
+        <div class="card-desc" data-lang="it">Divulgazione e curiosità musicali su Instagram</div>
+        <div class="card-desc" data-lang="en">Music storytelling and curiosities on Instagram</div>
       </a>
-      <a href="https://instagram.com" class="card-link" target="_blank" rel="noopener">
-        MusicSoundsBetter (@musiksb)
-        <span>Divulgazione e curiosità musicali su Instagram</span>
+      <a href="https://linktr.ee" class="card" target="_blank" rel="noopener">
+        <div class="card-title">Linktree</div>
+        <div class="card-desc" data-lang="it">Archivio rapido di articoli e progetti</div>
+        <div class="card-desc" data-lang="en">Quick hub for articles and side projects</div>
       </a>
     </div>
 
-    <h2>Libri &amp; Pubblicazioni</h2>
+    <h2>
+      <span data-lang="it">Libri &amp; Pubblicazioni</span>
+      <span data-lang="en">Books &amp; Publications</span>
+    </h2>
     <div class="grid">
-      <a href="https://linktr.ee" class="card-link" target="_blank" rel="noopener">
-        Ville nella nebbia
-        <span>Antologia gotica di racconti e misteri su Amazon</span>
-      </a>
-      <a href="https://linktr.ee" class="card-link" target="_blank" rel="noopener">
-        Keeper of the Legacy
-        <span>Pubblicazione dedicata agli Helloween su Amazon</span>
-      </a>
-      <a href="https://linktr.ee" class="card-link" target="_blank" rel="noopener">
-        Catalogo completo su Amazon
-        <span>Narrativa, libri illustrati e agende tematiche</span>
-      </a>
-    </div>
-
-    <footer>
-      Contatti: <a href="mailto:impaolopala@gmail.com">impaolopala@gmail.com</a> · Abano Terme (PD)
-    </footer>
-  </main>
-</body>
-</html>
