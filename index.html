@@ -206,11 +206,12 @@
       color: var(--muted);
     }
     footer a { color: #fda4af; text-decoration: none; font-weight: 600; }
-    [data-lang="en"] { display: none; }
-    body.en [data-lang="it"] { display: none; }
-    body.en [data-lang="en"] { display: block; }
-    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
-    body.en a.card[data-lang="en"] { display: flex; }
+
+    /* Gestione switch lingua */
+    .en { display: none; }
+    body.lang-en .it { display: none; }
+    body.lang-en .en { display: block; }
+    body.lang-en span.en { display: inline; }
   </style>
 </head>
 <body>
@@ -218,8 +219,8 @@
     <div class="top-bar">
       <span class="pill">Music Storyteller &amp; Author</span>
       <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLang('it')">IT</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button type="button" id="btn-it" class="lang-btn active" onclick="switchLanguage('it')">IT</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="switchLanguage('en')">EN</button>
       </div>
     </div>
 
@@ -227,8 +228,8 @@
       <img src="https://musicattitude.it" alt="Paolo Pala" class="avatar">
       <div>
         <h1>Paolo Pala</h1>
-        <p class="tagline" data-lang="it">Giornalista musicale, storyteller e scrittore tra Italia e Svizzera.</p>
-        <p class="tagline" data-lang="en">Music journalist, storyteller, and author based between Italy and Switzerland.</p>
+        <p class="tagline it">Giornalista musicale, storyteller e scrittore tra Italia e Svizzera.</p>
+        <p class="tagline en">Music journalist, storyteller, and author based between Italy and Switzerland.</p>
       </div>
     </div>
 
@@ -241,47 +242,49 @@
     </div>
 
     <div class="bio">
-      <p data-lang="it">Non scrivo solo di musica: racconto storie. Dai grandi palchi internazionali alla storia del rock, seguo concerti, festival e uscite discografiche con uno sguardo narrativo diretto, lontano dalle formule accademiche.</p>
-      <p data-lang="it">Collaboro regolarmente con <strong>RSI – Radiotelevisione svizzera</strong> e <strong>Music Attitude</strong>, curo il progetto divulgativo <em>MusicSoundsBetter</em> e lavoro dietro le quinte dei principali eventi live.</p>
+      <p class="it">Non scrivo solo di musica: racconto storie. Dai grandi palchi internazionali alla storia del rock, seguo concerti, festival e uscite discografiche con uno sguardo narrativo diretto, lontano dalle formule accademiche.</p>
+      <p class="it">Collaboro regolarmente con <strong>RSI – Radiotelevisione svizzera</strong> e <strong>Music Attitude</strong>, curo il progetto divulgativo <em>MusicSoundsBetter</em> e lavoro dietro le quinte dei principali eventi live.</p>
 
-      <p data-lang="en">I don't just write about music—I tell stories. From major live stages to rock history, I cover concerts, festivals, and album releases with a direct, narrative voice free from academic clichés.</p>
-      <p data-lang="en">I regularly contribute to <strong>RSI – Swiss Broadcasting Corporation</strong> and <strong>Music Attitude</strong>, curate the <em>MusicSoundsBetter</em> community, and work backstage at major live music events.</p>
+      <p class="en">I don't just write about music—I tell stories. From major live stages to rock history, I cover concerts, festivals, and album releases with a direct, narrative voice free from academic clichés.</p>
+      <p class="en">I regularly contribute to <strong>RSI – Swiss Broadcasting Corporation</strong> and <strong>Music Attitude</strong>, curate the <em>MusicSoundsBetter</em> community, and work backstage at major live music events.</p>
     </div>
 
     <h2>
-      <span data-lang="it">Giornalismo &amp; Canali</span>
-      <span data-lang="en">Journalism &amp; Channels</span>
+      <span class="it">Giornalismo &amp; Canali</span>
+      <span class="en">Journalism &amp; Channels</span>
     </h2>
     <div class="grid">
       <a href="https://musicattitude.it" class="card" target="_blank" rel="noopener">
         <div class="card-title">Music Attitude</div>
-        <div class="card-desc" data-lang="it">Tutti i miei live report, interviste ed editoriali</div>
-        <div class="card-desc" data-lang="en">My live reports, interviews, and music editorials</div>
+        <div class="card-desc it">Tutti i miei live report, interviste ed editoriali</div>
+        <div class="card-desc en">My live reports, interviews, and music editorials</div>
       </a>
       <a href="https://rsi.ch" class="card" target="_blank" rel="noopener">
         <div class="card-title">RSI – Cultura &amp; Musica</div>
-        <div class="card-desc" data-lang="it">Speciali e approfondimenti per la radio svizzera</div>
-        <div class="card-desc" data-lang="en">Features and music stories for Swiss public media</div>
+        <div class="card-desc it">Speciali e approfondimenti per la radio svizzera</div>
+        <div class="card-desc en">Features and music stories for Swiss public media</div>
       </a>
       <a href="https://muckrack.com" class="card" target="_blank" rel="noopener">
         <div class="card-title">Muck Rack</div>
-        <div class="card-desc" data-lang="it">Portfolio giornalistico verificato e rassegna</div>
-        <div class="card-desc" data-lang="en">Verified press portfolio and article archive</div>
+        <div class="card-desc it">Portfolio giornalistico verificato e rassegna</div>
+        <div class="card-desc en">Verified press portfolio and article archive</div>
       </a>
       <a href="https://instagram.com" class="card" target="_blank" rel="noopener">
         <div class="card-title">MusicSoundsBetter (@musiksb)</div>
-        <div class="card-desc" data-lang="it">Divulgazione e curiosità musicali su Instagram</div>
-        <div class="card-desc" data-lang="en">Music storytelling and curiosities on Instagram</div>
+        <div class="card-desc it">Divulgazione e curiosità musicali su Instagram</div>
+        <div class="card-desc en">Music storytelling and curiosities on Instagram</div>
       </a>
       <a href="https://linktr.ee" class="card" target="_blank" rel="noopener">
         <div class="card-title">Linktree</div>
-        <div class="card-desc" data-lang="it">Archivio rapido di articoli e progetti</div>
-        <div class="card-desc" data-lang="en">Quick hub for articles and side projects</div>
+        <div class="card-desc it">Archivio rapido di articoli e progetti</div>
+        <div class="card-desc en">Quick hub for articles and side projects</div>
       </a>
     </div>
 
     <h2>
-      <span data-lang="it">Libri &amp; Pubblicazioni</span>
-      <span data-lang="en">Books &amp; Publications</span>
+      <span class="it">Libri &amp; Pubblicazioni</span>
+      <span class="en">Books &amp; Publications</span>
     </h2>
     <div class="grid">
+      <a href="https://amzn.eu" class="card" target="_blank" rel="noopener">
+        <div class="card-title">Ville — Sette variazioni sul silenzio</div>
