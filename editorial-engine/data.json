@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "18/12/2026 17:15",
+  "generated_at": "18/12/2026 17:38",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -19,7 +19,7 @@
     "status": "OK",
     "engines": {
       "anthropic": {
-        "spend_usd": 0,
+        "spend_usd": 0.0,
         "models": [
           "claude-haiku-5-5"
         ],
