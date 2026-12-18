@@ -108,7 +108,13 @@ async function load(){
   document.getElementById("budget-total").textContent="Limite mensile: "+money(ops.monthly_budget_usd);
   const engineBox=document.getElementById("engines");
   const engines=Object.entries(ops.engines||{}).filter(([name,item])=>item.budget_usd>0||item.models?.length);
-  engineBox.innerHTML=engines.map(([name,item])=>'<span class="engine"><strong>'+name.toUpperCase()+'</strong><small>'+((item.models||[]).join(" · ")||"in attesa")+'</small></span>').join("");
+  engineBox.replaceChildren();
+  engines.forEach(([name,item])=>{
+   const chip=document.createElement("span");chip.className="engine";
+   const strong=document.createElement("strong");strong.textContent=name.toUpperCase();
+   const small=document.createElement("small");small.textContent=(item.models||[]).join(" · ")||"in attesa";
+   chip.append(strong,small);engineBox.append(chip);
+  });
   if(!engines.length)engineBox.textContent="Dati motori non ancora disponibili.";
  }catch(error){
   const box=document.getElementById("load-error");box.hidden=false;box.className="error";box.textContent="Impossibile caricare i contatori: "+error.message;
