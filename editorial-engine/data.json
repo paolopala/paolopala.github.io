@@ -66,7 +66,7 @@
     "writer_authorized_count": 0,
     "queue_active_count": 6,
     "queue_workflow_statuses": {
-      "new": 10
+      "new": 6
     },
     "queue_classifications": {
       "research_queue": 1,
@@ -76,7 +76,7 @@
       "human_review_required": 2
     },
     "hold_statuses": {
-      "not_on_hold": 10
+      "not_on_hold": 6
     },
     "hold_review_due_count": 0,
     "pitch_statuses": {},
