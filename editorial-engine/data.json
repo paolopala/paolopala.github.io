@@ -1,84 +1,23 @@
 {
-  "schema_version": 1,
-  "generated_at": "18/12/2026 16:02",
-  "currency": "USD",
+  "schema_version": 2,
+  "generated_at": "18/12/2026",
   "editorial": {
-    "opportunities": 4,
-    "drafts_archived": 9,
-    "wordpress_drafts": 2,
-    "articles_registered": 0,
-    "quality_gate_pass": 0,
-    "writer_authorized": 0,
-    "sources": 16,
-    "claims": 18,
-    "active_queue": 10,
-    "research_queue": 1,
-    "blocked_evidence": 3,
-    "pitches": 0,
-    "submissions": 0
-  },
-  "operations": {
-    "workflow_count": 41,
-    "reports_available": 9,
-    "reports_total": 9,
-    "stale_reports": 0,
-    "missing_reports": 0,
-    "usage_events": 18,
-    "automation_enabled": false,
-    "editorial_pipeline_enabled": true
-  },
-  "budget": {
-    "month": "2026-12",
-    "monthly_budget_usd": 2,
-    "spend_usd": 0.5863743,
-    "remaining_usd": 1.4136256999999999,
-    "usage_percent": 29.32,
-    "status": "OK",
-    "known_cost_events": 18,
-    "unknown_cost_events": 0,
-    "providers": {
-      "anthropic": {
-        "budget_usd": 0.3,
-        "spend_usd": 0,
-        "status": "NO_USAGE_RECORDED",
-        "enabled": true,
-        "unknown_cost_events": 0
-      },
-      "gemini": {
-        "budget_usd": 1.3,
-        "spend_usd": 0.4503743,
-        "status": "OK",
-        "enabled": true,
-        "unknown_cost_events": 0
-      },
-      "openai": {
-        "budget_usd": 0,
-        "spend_usd": 0,
-        "status": "NO_USAGE_RECORDED",
-        "enabled": false,
-        "unknown_cost_events": 0
-      },
-      "other": {
-        "budget_usd": 0,
-        "spend_usd": 0,
-        "status": "NO_USAGE_RECORDED",
-        "enabled": false,
-        "unknown_cost_events": 0
-      },
-      "tavily": {
-        "budget_usd": 0.4,
-        "spend_usd": 0.136,
-        "status": "OK",
-        "enabled": true,
-        "unknown_cost_events": 0
-      }
-    }
+    "network_pitches_found": 4,
+    "rock_ideas_generated": 2,
+    "articles_produced_by_group": {
+      "IT_OUTLET": 1,
+      "EN_EXTERNAL": 0,
+      "LOUD_THEORY": 4
+    },
+    "wordpress_drafts_sent": 2
   },
   "privacy": {
     "aggregate_only": true,
     "article_titles_exposed": false,
     "source_details_exposed": false,
     "credentials_exposed": false,
-    "usage_ledger_exposed": false
+    "usage_ledger_exposed": false,
+    "costs_exposed": false,
+    "workflow_details_exposed": false
   }
 }
