@@ -23,38 +23,26 @@
         "models": [
           "extract-advanced",
           "search-basic"
-        ],
-        "unknown_cost_events": 0,
-        "budget_usd": 0.3
+        ]
       },
       "gemini": {
         "spend_usd": 0.4503743,
         "models": [
           "gemini-3.1-flash-lite",
           "gemini-3.5-flash-lite"
-        ],
-        "unknown_cost_events": 0,
-        "budget_usd": 1.3
+        ]
       },
       "openai": {
         "spend_usd": 0.03,
         "models": [
           "gpt-6-luna"
-        ],
-        "unknown_cost_events": 0,
-        "budget_usd": 0.1
+        ]
       },
       "anthropic": {
         "spend_usd": 0,
-        "models": [],
-        "unknown_cost_events": 0,
-        "budget_usd": 0.3
-      },
-      "other": {
-        "spend_usd": 0,
-        "models": [],
-        "unknown_cost_events": 0,
-        "budget_usd": 0
+        "models": [
+          "claude-haiku-5-5"
+        ]
       }
     }
   },
