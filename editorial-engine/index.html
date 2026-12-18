@@ -4,97 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Editorial Engine · numeri pubblici della ricerca e della produzione editoriale.">
+<meta name="description" content="Editorial Engine · cruscotto pubblico di monitoraggio editoriale.">
 <meta name="theme-color" content="#10101b">
 <link rel="canonical" href="https://paolopala.github.io/editorial-engine/">
-<title>Editorial Engine · Editorial Pulse</title>
+<title>Editorial Engine · Control Room</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0d18;--panel:#191a2d;--line:#353451;--text:#f4f3ff;--muted:#a8a7c2;--purple:#aa8cff;--blue:#72b9ff;--green:#70ddb0}
+:root{color-scheme:dark;--bg:#0d0d18;--panel:#191a2d;--line:#353451;--text:#f4f3ff;--muted:#a8a7c2;--purple:#aa8cff;--blue:#72b9ff;--green:#70ddb0;--amber:#f2c879;--red:#f18a9a}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 12% 0%,#282044 0,transparent 38%),radial-gradient(ellipse at 92% 10%,#142b43 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:980px;margin:auto;padding:38px 20px 60px}
-header{margin-bottom:30px}
+main{max-width:1180px;margin:auto;padding:34px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);font-weight:850}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.02;letter-spacing:-.045em;margin:10px 0}
-.subtitle{max-width:680px;color:var(--muted)}
-.stamp{margin-top:13px;font-size:12px;color:var(--muted)}
-h2{font-size:17px;margin:30px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card,.group{background:linear-gradient(145deg,rgba(31,32,55,.98),rgba(19,20,36,.98));border:1px solid var(--line);border-radius:16px}
-.card{padding:21px;min-height:132px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.045em;margin:9px 0}
+.subtitle{max-width:760px;color:var(--muted)}
+.stamp{font-size:12px;color:var(--muted);margin-top:12px}
+h2{font-size:17px;margin:29px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card,.panel,.destination{background:linear-gradient(145deg,rgba(31,32,55,.98),rgba(19,20,36,.98));border:1px solid var(--line);border-radius:15px}
+.card{padding:17px;min-height:112px}
 .label{font-size:12px;color:var(--muted);font-weight:750}
-.value{font-size:clamp(34px,5vw,46px);font-weight:900;letter-spacing:-.05em;margin:8px 0 2px}
-.note{font-size:12px;color:var(--muted)}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.engines{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.engine{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(25,26,45,.78);font-size:12px;color:var(--muted)}
-.engine strong{color:var(--text);font-weight:800}
-.engine small{display:block;color:var(--muted);font-size:11px}
-.group{padding:18px}
-.workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.step{padding:17px 18px;background:rgba(25,26,45,.78);border:1px solid var(--line);border-radius:14px}
-.step-number{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:850}
-.step h3{font-size:15px;margin:7px 0 5px}
-.step p{font-size:12px;color:var(--muted);margin:0}
-.group-name{font-size:12px;color:var(--muted);font-weight:750}
-.group-value{font-size:36px;font-weight:900;letter-spacing:-.05em;margin-top:8px}
-.portal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:linear-gradient(110deg,#211b3c,#17263e);border:1px solid #49416e;border-radius:16px}
-.portal .value{font-size:40px;margin:0}
-footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:11px}
+.value{font-size:clamp(30px,4vw,40px);font-weight:900;letter-spacing:-.05em;margin:6px 0 1px}
+.note{font-size:11px;color:var(--muted)}
+.destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.destination{padding:17px}
+.destination-name{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.04em}
+.destination-value{font-size:34px;font-weight:900;letter-spacing:-.05em;margin:7px 0 0}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.panel{padding:18px}
+.panel h3{font-size:15px;margin:0 0 12px}
+.rows{display:grid;gap:8px}
+.metric-row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff0d;padding:5px 0;font-size:13px}
+.metric-row:last-child{border-bottom:0}
+.metric-row span:first-child{color:var(--muted);overflow-wrap:anywhere}
+.metric-row strong{font-variant-numeric:tabular-nums;text-align:right}
+.status-good{color:var(--green)}.status-warn{color:var(--amber)}.status-bad{color:var(--red)}
 .error{padding:14px;border:1px solid #7a4351;background:#351d29;border-radius:12px;color:#ffd9e0}
-@media(max-width:620px){main{padding:26px 14px 42px}.groups,.workflow,.ops-grid{grid-template-columns:1fr}.grid{gap:10px}.card{padding:17px;min-height:118px}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:var(--muted);font-size:11px}
+@media(max-width:680px){main{padding:25px 14px 42px}.panels{grid-template-columns:1fr}.destinations{grid-template-columns:1fr}.card{min-height:100px}}
 </style>
 </head>
 <body>
-<main id="editoriale">
+<main>
 <header>
-<div class="eyebrow">Editorial Engine · Editorial Pulse</div>
+<div>
+<div class="eyebrow">Editorial Engine · Control Room</div>
 <h1>Music ideas into stories.</h1>
-<div class="subtitle">Uno sguardo ai temi intercettati e alle storie che prendono forma tra musica, cultura e società.</div>
+<div class="subtitle">Il cruscotto del progetto: ricerca, opportunità, produzione, qualità editoriale e stato della coda. I numeri vengono aggiornati dal motore, non inseriti a mano.</div>
 <div class="stamp" id="updated">Caricamento dati…</div>
+</div>
 </header>
 <div id="load-error" hidden></div>
 <section>
-<h2>Idee in ingresso</h2>
+<h2>Attività editoriale</h2>
 <div class="grid">
-<article class="card"><div class="label">Pitch individuati dalla rete</div><div class="value" id="network-pitches">—</div><div class="note">Opportunità emerse dallo scouting</div></article>
-<article class="card"><div class="label">Idee generate dalla Mente Rock</div><div class="value" id="rock-ideas">—</div><div class="note">Ipotesi editoriali originali</div></article>
+<article class="card"><div class="label">Pitch individuati dalla rete</div><div class="value" id="network-pitches">—</div><div class="note">Opportunità con fonti collegate</div></article>
+<article class="card"><div class="label">Idee Mente Rock</div><div class="value" id="rock-ideas">—</div><div class="note">Ipotesi originali nella coda</div></article>
+<article class="card"><div class="label">Opportunità totali</div><div class="value" id="opportunities">—</div><div class="note">Record nel database editoriale</div></article>
+<article class="card"><div class="label">Coda attiva</div><div class="value" id="queue-active">—</div><div class="note">Elementi sotto gestione</div></article>
+<article class="card"><div class="label">Bozze archiviate</div><div class="value" id="article-files">—</div><div class="note">File articolo, escluse le note di supporto</div></article>
+<article class="card"><div class="label">Bozze WordPress</div><div class="value" id="wordpress-drafts">—</div><div class="note">Trasferite come bozze private</div></article>
 </div>
 </section>
 <section>
-<h2>Articoli prodotti</h2>
-<div class="groups">
-<article class="group"><div class="group-name">IT_OUTLET</div><div class="group-value" id="articles-it">—</div><div class="note">Destinazioni editoriali italiane</div></article>
-<article class="group"><div class="group-name">EN_EXTERNAL</div><div class="group-value" id="articles-en">—</div><div class="note">Testate internazionali</div></article>
-<article class="group"><div class="group-name">LOUD_THEORY</div><div class="group-value" id="articles-loud">—</div><div class="note">Il nostro magazine</div></article>
+<h2>Produzione per destinazione</h2>
+<div class="destinations">
+<article class="destination"><div class="destination-name">ITALIA · IT_OUTLET</div><div class="destination-value" id="articles-it">—</div></article>
+<article class="destination"><div class="destination-name">TESTATE ESTERE · EN_EXTERNAL</div><div class="destination-value" id="articles-en">—</div></article>
+<article class="destination"><div class="destination-name">LOUD THEORY</div><div class="destination-value" id="articles-loud">—</div></article>
 </div>
 </section>
 <section>
-<h2>Le storie che ci interessano</h2>
-<div class="groups">
-<article class="group"><div class="group-name">MUSICA &amp; SCENE</div><div class="note">Artisti, dischi, concerti e movimenti che cambiano il suono.</div></article>
-<article class="group"><div class="group-name">INDUSTRIA &amp; SOCIETÀ</div><div class="note">Il mondo dietro la musica: live, lavoro, mercato e trasformazioni.</div></article>
-<article class="group"><div class="group-name">CULTURA &amp; MEMORIA</div><div class="note">Luoghi, sottoculture, immagini e storie che continuano a parlare.</div></article>
+<h2>Ricerca e opportunità</h2>
+<div class="panels">
+<article class="panel"><h3>Stato delle opportunità</h3><div class="rows" id="opportunity-statuses"></div></article>
+<article class="panel"><h3>Fonti ed evidenze</h3><div class="rows" id="evidence-stats"></div></article>
 </div>
 </section>
-<footer>Dati editoriali aggregati. Nessun titolo, contenuto, fonte, dato economico, credenziale o dettaglio operativo viene esposto. Ogni articolo richiede revisione e approvazione umana.</footer>
+<section>
+<h2>Coda editoriale</h2>
+<div class="panels">
+<article class="panel"><h3>Stato di lavorazione</h3><div class="rows" id="queue-statuses"></div></article>
+<article class="panel"><h3>Classificazione e HOLD</h3><div class="rows" id="queue-classifications"></div></article>
+</div>
+</section>
+<section>
+<h2>Quality Gate e produzione</h2>
+<div class="panels">
+<article class="panel"><h3>Esiti delle valutazioni</h3><div class="rows" id="quality-statuses"></div></article>
+<article class="panel"><h3>Pitch e invii</h3><div class="rows" id="pitch-submission-statuses"></div></article>
+</div>
+</section>
+<section>
+<h2>Salute dei dati</h2>
+<div class="grid">
+<article class="card"><div class="label">Report aggiornati</div><div class="value" id="reports-current">—</div><div class="note">Famiglie di report entro 72 ore</div></article>
+<article class="card"><div class="label">Report da aggiornare</div><div class="value" id="reports-stale">—</div><div class="note">Dati più vecchi di 72 ore</div></article>
+<article class="card"><div class="label">Report mancanti</div><div class="value" id="reports-missing">—</div><div class="note">Famiglie senza report disponibile</div></article>
+<article class="card"><div class="label">Articoli registrati</div><div class="value" id="articles-db">—</div><div class="note">Record nel database articoli</div></article>
+</div>
+</section>
+<footer>Cruscotto in sola lettura. Mostra contatori e stati aggregati. Titoli, contenuti, fonti individuali, credenziali, costi, fornitori, modelli e dettagli delle singole esecuzioni restano esclusi. La revisione e l'approvazione umana restano obbligatorie.</footer>
 </main>
 <script>
 const fmt=value=>value==null?"—":new Intl.NumberFormat("it-IT").format(value);
+const labels={
+new:"Nuove",in_progress:"In lavorazione",blocked:"Bloccate",done:"Completate",
+research_queue:"In coda di ricerca",blocked_evidence:"Bloccate da evidenze",
+human_review_required:"Revisione umana",blocked_hold:"In HOLD",not_on_hold:"Fuori HOLD",
+PASS:"PASS",HOLD:"HOLD",CONDITIONAL:"Conditional",FAIL:"Fail",
+CURRENT:"Aggiornati",STALE:"Da aggiornare",MISSING:"Mancanti",DATE_UNKNOWN:"Data non disponibile"
+};
+function rows(target,values,empty="Nessun dato disponibile"){
+ const node=document.getElementById(target);node.replaceChildren();
+ const entries=Object.entries(values||{}).filter(([,v])=>v!==null&&v!==undefined);
+ if(!entries.length){const p=document.createElement("div");p.className="note";p.textContent=empty;node.appendChild(p);return;}
+ for(const [key,value] of entries.sort((a,b)=>a[0].localeCompare(b[0],"it"))){
+  const line=document.createElement("div");line.className="metric-row";
+  const name=document.createElement("span");name.textContent=labels[key]||key.replaceAll("_"," ");
+  const number=document.createElement("strong");number.textContent=fmt(value);
+  line.append(name,number);node.appendChild(line);
+ }
+}
 async function load(){
  try{
   const response=await fetch("./data.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Feed dati non disponibile ("+response.status+").");
-  const data=await response.json(),e=data.editorial||{},groups=e.articles_produced_by_group||{};
+  const data=await response.json(),e=data.editorial||{},m=data.monitor||{},groups=e.articles_produced_by_group||{},health=m.report_health||{};
   document.getElementById("updated").textContent="Aggiornato "+(data.generated_at||"data non disponibile")+" · Europe/Rome";
-  document.getElementById("network-pitches").textContent=fmt(e.network_pitches_found);
-  document.getElementById("rock-ideas").textContent=fmt(e.rock_ideas_generated);
-  document.getElementById("articles-it").textContent=fmt(groups.IT_OUTLET);
-  document.getElementById("articles-en").textContent=fmt(groups.EN_EXTERNAL);
-  document.getElementById("articles-loud").textContent=fmt(groups.LOUD_THEORY);
+  const values={
+   "network-pitches":e.network_pitches_found,"rock-ideas":e.rock_ideas_generated,
+   "opportunities":m.opportunities_total,"queue-active":m.queue_active_count,
+   "article-files":m.article_files_count,"wordpress-drafts":m.wordpress_drafts,
+   "articles-it":groups.IT_OUTLET,"articles-en":groups.EN_EXTERNAL,"articles-loud":groups.LOUD_THEORY,
+   "articles-db":m.articles_in_database,"reports-current":health.CURRENT,
+   "reports-stale":health.STALE,"reports-missing":health.MISSING
+  };
+  for(const [id,value] of Object.entries(values))document.getElementById(id).textContent=fmt(value);
+  rows("opportunity-statuses",m.opportunity_statuses);
+  rows("evidence-stats",{Fonti:m.sources_count,Claims:m.claims_count});
+  rows("queue-statuses",m.queue_workflow_statuses);
+  rows("queue-classifications",{...(m.queue_classifications||{}),...(m.discovery_classifications||{}),...(m.hold_statuses||{}),hold_review_due:m.hold_review_due_count});
+  rows("quality-statuses",{...(m.quality_gate_verdicts||{}),writer_authorized:m.writer_authorized_count});
+  rows("pitch-submission-statuses",{
+   ...Object.fromEntries(Object.entries(m.pitch_statuses||{}).map(([k,v])=>["Pitch · "+k,v])),
+   ...Object.fromEntries(Object.entries(m.submission_statuses||{}).map(([k,v])=>["Invii · "+k,v]))
+  });
+  const stale=document.getElementById("reports-stale"),missing=document.getElementById("reports-missing");
+  stale.className="value"+(Number(health.STALE||0)>0?" status-warn":" status-good");
+  missing.className="value"+(Number(health.MISSING||0)>0?" status-bad":" status-good");
  }catch(error){
-  const box=document.getElementById("load-error");box.hidden=false;box.className="error";box.textContent="Impossibile caricare i contatori: "+error.message;
+  const box=document.getElementById("load-error");box.hidden=false;box.className="error";box.textContent="Impossibile caricare i dati: "+error.message;
  }
 }
 load();
