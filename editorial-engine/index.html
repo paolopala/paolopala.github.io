@@ -27,13 +27,18 @@ h2{font-size:17px;margin:30px 0 12px}
 .note{font-size:12px;color:var(--muted)}
 .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .group{padding:18px}
+.workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{padding:17px 18px;background:rgba(25,26,45,.78);border:1px solid var(--line);border-radius:14px}
+.step-number{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:850}
+.step h3{font-size:15px;margin:7px 0 5px}
+.step p{font-size:12px;color:var(--muted);margin:0}
 .group-name{font-size:12px;color:var(--muted);font-weight:750}
 .group-value{font-size:36px;font-weight:900;letter-spacing:-.05em;margin-top:8px}
 .portal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:linear-gradient(110deg,#211b3c,#17263e);border:1px solid #49416e;border-radius:16px}
 .portal .value{font-size:40px;margin:0}
 footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:11px}
 .error{padding:14px;border:1px solid #7a4351;background:#351d29;border-radius:12px;color:#ffd9e0}
-@media(max-width:620px){main{padding:26px 14px 42px}.groups{grid-template-columns:1fr}.grid{gap:10px}.card{padding:17px;min-height:118px}.portal{align-items:flex-start}}
+@media(max-width:620px){main{padding:26px 14px 42px}.groups,.workflow{grid-template-columns:1fr}.grid{gap:10px}.card{padding:17px;min-height:118px}}
 </style>
 </head>
 <body>
@@ -61,10 +66,14 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 </div>
 </section>
 <section>
-<h2>Trasferiti al nostro portale</h2>
-<div class="portal"><div><div class="label">Bozze inviate a LOUD THEORY</div><div class="note">Articoli salvati su WordPress, ancora privati</div></div><div class="value" id="wordpress-drafts">—</div></div>
+<h2>Dalla scoperta alla storia</h2>
+<div class="workflow">
+<article class="step"><div class="step-number">01 · Scoperta</div><h3>Scouting esterno</h3><p>Intercetta temi, notizie e opportunità editoriali che possono diventare proposte concrete.</p></article>
+<article class="step"><div class="step-number">02 · Ideazione</div><h3>Mente Rock</h3><p>Elabora angoli originali, connessioni culturali e idee nate dalla ricerca editoriale.</p></article>
+<article class="step"><div class="step-number">03 · Produzione</div><h3>Tre destinazioni</h3><p>Sviluppa articoli per testate italiane, pubblicazioni internazionali e LOUD THEORY.</p></article>
+</div>
 </section>
-<footer>Contatori aggregati e aggiornati automaticamente. Nessun titolo, contenuto, fonte, costo o dettaglio operativo viene esposto. Le bozze restano private e la pubblicazione richiede sempre approvazione umana.</footer>
+<footer>Contatori aggregati e aggiornati automaticamente. Gli articoli sono conteggiati per progetto editoriale distinto: revisioni e copie trasferite su WordPress non generano conteggi aggiuntivi. Nessun titolo, contenuto, fonte, costo o dettaglio operativo viene esposto. La pubblicazione richiede sempre approvazione umana.</footer>
 </main>
 <script>
 const fmt=value=>value==null?"—":new Intl.NumberFormat("it-IT").format(value);
@@ -79,7 +88,6 @@ async function load(){
   document.getElementById("articles-it").textContent=fmt(groups.IT_OUTLET);
   document.getElementById("articles-en").textContent=fmt(groups.EN_EXTERNAL);
   document.getElementById("articles-loud").textContent=fmt(groups.LOUD_THEORY);
-  document.getElementById("wordpress-drafts").textContent=fmt(e.wordpress_drafts_sent);
  }catch(error){
   const box=document.getElementById("load-error");box.hidden=false;box.className="error";box.textContent="Impossibile caricare i contatori: "+error.message;
  }
