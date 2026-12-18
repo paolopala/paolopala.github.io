@@ -8,38 +8,42 @@
 <meta name="theme-color" content="#11121c">
 <title>Editorial Engine · Monitor</title>
 <style>
-:root{color-scheme:dark;--bg:#11121c;--panel:#1b1d2b;--line:#303348;--text:#f4f4fa;--muted:#a1a6ba;--purple:#b49aff;--blue:#83c6ff;--amber:#f0c36b}
+:root{color-scheme:dark;--bg:#11121c;--panel:#1b1d2b;--tile:#131523;--line:#34374d;--text:#f5f5fb;--muted:#b0b5c8;--purple:#bba5ff;--blue:#8bcfff;--amber:#f4c66e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(100% - 28px,560px);margin:0 auto;padding:30px 0 24px}
-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
-.brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:800}
-h1{font-size:25px;letter-spacing:-.045em;margin:2px 0 0}
-.updated{font-size:10px;color:var(--muted);text-align:right}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:11px}
-h2{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 13px}
-.money{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.spent{font-size:37px;line-height:1;font-weight:850;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.limit{font-size:13px;color:var(--muted)}
-.left{margin-left:auto;text-align:right;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
-.left small{display:block;color:var(--muted);font-size:10px;font-weight:500}
-.track{height:5px;border-radius:8px;background:#383a4d;margin:13px 0 11px;overflow:hidden}
-.track span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:8px}
-.providers{font-size:11px;color:var(--muted);display:flex;gap:6px 13px;flex-wrap:wrap}
-.providers b{color:var(--text);font-weight:650}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#121421;border:1px solid #303348;border-radius:10px;padding:12px 10px}
-.stat b{display:block;font-size:25px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
-.outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.output{padding:10px 11px;border-top:1px solid var(--line)}
-.output b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.output span{font-size:10px;color:var(--muted)}
-.summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.summary strong{color:var(--text);font-weight:700}
-#error{background:#351d29;color:#ffd9e0;border-radius:9px;padding:10px;font-size:12px;margin-bottom:10px}
-footer{font-size:10px;color:var(--muted);margin:13px 2px 0}
-@media(max-width:390px){main{padding-top:22px}.panel{padding:14px}.spent{font-size:32px}.stat{padding:10px 8px}.stat b{font-size:22px}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100% - 28px,680px);margin:0 auto;padding:24px 0 30px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 20px}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:850}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.045em;margin:4px 0 0}
+.updated{font-size:12px;color:var(--muted);text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 17px}
+.month{font-size:12px;letter-spacing:0;color:var(--muted);margin-left:5px}
+.money{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
+.spent{font-size:clamp(42px,11vw,54px);line-height:.98;font-weight:850;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.limit{font-size:16px;color:var(--muted);padding-bottom:4px}
+.left{margin-left:auto;text-align:right;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;padding-bottom:1px}
+.left small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.track{height:9px;border-radius:10px;background:#3a3d53;margin:18px 0 15px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:10px;transition:width .3s ease}
+.providers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.provider{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px;text-transform:capitalize}
+.provider b{color:var(--text);font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-height:112px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:36px;line-height:1.05;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;line-height:1.25;color:var(--muted);margin-top:9px}
+.tile.hold b{color:var(--amber)}
+.destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.destination{background:#202337;border-radius:12px;padding:13px 10px;text-align:center;min-width:0}
+.destination b{display:block;font-size:28px;line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums}
+.destination span{display:block;font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.archive{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.archive strong{color:var(--text);font-size:16px;font-weight:800}
+#error{background:#351d29;color:#ffd9e0;border-radius:12px;padding:13px;font-size:14px;margin-bottom:12px}
+footer{font-size:12px;line-height:1.5;color:var(--muted);margin:16px 3px 0}
+@media(min-width:560px){main{padding-top:34px}.panel{padding:24px}.tile{min-height:130px;padding:18px}.tile b{font-size:42px}}
+@media(max-width:360px){main{width:calc(100% - 20px)}.panel{padding:15px}.tile{min-height:100px;padding:12px}.tile b{font-size:31px}.destination{padding:11px 6px}.destination b{font-size:24px}.destination span{font-size:11px}}
 </style>
 </head>
 <body><main>
@@ -49,31 +53,30 @@ footer{font-size:10px;color:var(--muted);margin:13px 2px 0}
 </header>
 <div id="error" hidden></div>
 <section class="panel">
- <h2>Budget mensile <span id="month">—</span></h2>
+ <h2>Budget <span class="month" id="month">—</span></h2>
  <div class="money">
   <div class="spent" id="spend">—</div>
   <div class="limit" id="budget">/ —</div>
-  <div class="left"><span id="left">—</span><small>ancora disponibili</small></div>
+  <div class="left"><span id="left">—</span><small>disponibili</small></div>
  </div>
  <div class="track"><span id="bar"></span></div>
  <div class="providers" id="providers"></div>
 </section>
 <section class="panel">
- <h2>Produzione</h2>
- <div class="stats">
-  <div class="stat"><b id="queue">—</b><span>In lavorazione</span></div>
-  <div class="stat"><b id="hold">—</b><span>In verifica (HOLD)</span></div>
-  <div class="stat"><b id="opportunities">—</b><span>Opportunità</span></div>
+ <h2>Stato della produzione</h2>
+ <div class="tiles">
+  <div class="tile"><b id="queue">—</b><span>Elementi in coda</span></div>
+  <div class="tile hold"><b id="hold">—</b><span>Articoli in verifica (HOLD)</span></div>
+  <div class="tile"><b id="opportunities">—</b><span>Opportunità individuate</span></div>
+  <div class="tile"><b id="wordpress">—</b><span>Bozze su WordPress</span></div>
  </div>
- <div class="outputs">
-  <div class="output"><b id="italy">—</b><span>Italia</span></div>
-  <div class="output"><b id="foreign">—</b><span>Estero</span></div>
-  <div class="output"><b id="loud">—</b><span>LOUD THEORY</span></div>
+ <h2 style="margin-top:22px;margin-bottom:10px">Articoli prodotti</h2>
+ <div class="destinations">
+  <div class="destination"><b id="italy">—</b><span>Italia</span></div>
+  <div class="destination"><b id="foreign">—</b><span>Estero</span></div>
+  <div class="destination"><b id="loud">—</b><span>LOUD THEORY</span></div>
  </div>
- <div class="summary">
-  <span><strong id="archive">—</strong> bozze archiviate</span>
-  <span><strong id="wordpress">—</strong> bozze WordPress</span>
- </div>
+ <div class="archive"><span>Bozze archiviate</span><strong id="archive">—</strong></div>
 </section>
 <footer>Dati aggregati aggiornati automaticamente. Nessun titolo, contenuto o dettaglio delle fonti è pubblico. Le pubblicazioni richiedono sempre approvazione umana.</footer>
 </main>
@@ -88,7 +91,7 @@ async function load(){
   const data=await response.json();
   const editorial=data.editorial||{},monitor=data.monitor||{},costs=monitor.costs||{};
   const verdicts=monitor.quality_gate_verdicts||{},groups=editorial.articles_produced_by_group||{};
-  set("updated","Dati del "+(data.generated_at||"—"));
+  set("updated","Aggiornato "+(data.generated_at||"—"));
   set("month",costs.month||"");
   set("spend",money(costs.spend_usd));
   set("budget","/ "+money(costs.monthly_budget_usd));
@@ -97,21 +100,25 @@ async function load(){
   $("bar").style.width=usage+"%";
   if(usage>=80)$("spend").style.color="var(--amber)";
   const providers=$("providers");
+  providers.replaceChildren();
   for(const [name,provider] of Object.entries(costs.providers||{})){
-   const item=document.createElement("span");
+   const item=document.createElement("div");
+   item.className="provider";
+   const label=document.createElement("span");
    const amount=document.createElement("b");
+   label.textContent=name;
    amount.textContent=money(provider.spend_usd);
-   item.append(document.createTextNode(name+" "),amount);
+   item.append(label,amount);
    providers.append(item);
   }
   set("queue",monitor.queue_active_count);
   set("hold",verdicts.HOLD);
   set("opportunities",monitor.opportunities_total);
+  set("wordpress",monitor.wordpress_drafts);
   set("italy",groups.IT_OUTLET);
   set("foreign",groups.EN_EXTERNAL);
   set("loud",groups.LOUD_THEORY);
   set("archive",monitor.article_files_count);
-  set("wordpress",monitor.wordpress_drafts);
  }catch(error){
   $("error").hidden=false;
   set("error","Monitor non aggiornato: "+error.message);
