@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "18/12/2026 18:05",
+  "generated_at": "18/12/2026 18:19",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -13,9 +13,9 @@
   "operations": {
     "month": "2026-12",
     "currency": "USD",
-    "spend_usd": 1.1163743,
+    "spend_usd": 1.4698583,
     "monthly_budget_usd": 2,
-    "remaining_usd": 0.8836257000000001,
+    "remaining_usd": 0.5301416999999999,
     "status": "OK",
     "engines": {
       "anthropic": {
@@ -26,7 +26,7 @@
         "enabled": true
       },
       "gemini": {
-        "spend_usd": 0.8503743,
+        "spend_usd": 1.1878583,
         "models": [
           "gemini-3.1-flash-lite",
           "gemini-3.5-flash-lite"
@@ -41,7 +41,7 @@
         "enabled": true
       },
       "tavily": {
-        "spend_usd": 0.266,
+        "spend_usd": 0.282,
         "models": [
           "extract-advanced",
           "search-basic"
