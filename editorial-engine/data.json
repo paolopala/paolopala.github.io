@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "18/12/2026 21:54",
+  "generated_at": "18/12/2026 22:28",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -15,7 +15,7 @@
       "month": "2026-12",
       "currency": "USD",
       "spend_usd": 1.4895243,
-      "monthly_budget_usd": 2.0,
+      "monthly_budget_usd": 2,
       "remaining_budget_usd": 0.5104757,
       "usage_percent": 74.48,
       "status": "OK",
@@ -24,7 +24,7 @@
       "upper_bound_cost_events": 15,
       "providers": {
         "anthropic": {
-          "spend_usd": 0.0,
+          "spend_usd": 0,
           "budget_usd": 0.2,
           "status": "OK"
         },
@@ -34,7 +34,7 @@
           "status": "WARNING"
         },
         "openai": {
-          "spend_usd": 0.0,
+          "spend_usd": 0,
           "budget_usd": null,
           "status": "NO_COST_PROVIDER"
         },
@@ -64,7 +64,7 @@
       "CONDITIONAL": 0
     },
     "writer_authorized_count": 0,
-    "queue_active_count": 10,
+    "queue_active_count": 6,
     "queue_workflow_statuses": {
       "new": 10
     },
