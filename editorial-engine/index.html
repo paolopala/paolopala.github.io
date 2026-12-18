@@ -4,91 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Editorial Engine · monitor.">
+<meta name="description" content="Editorial Engine: budget e stato della produzione editoriale.">
 <meta name="theme-color" content="#11121c">
 <title>Editorial Engine · Monitor</title>
 <style>
-:root{color-scheme:dark;--bg:#11121c;--panel:#1a1c2a;--line:#303348;--text:#f4f4fa;--muted:#9da3b8;--purple:#b49aff;--blue:#83c6ff;--amber:#f0c36b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:620px;margin:0 auto;padding:24px 16px}
-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:12px}
-.brand{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);font-weight:800}
-h1{font-size:24px;letter-spacing:-.04em;margin:2px 0 0}.updated{font-size:10px;color:var(--muted);text-align:right}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:9px}
-h2{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.costline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cost{font-size:29px;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.budget{font-size:13px;color:var(--muted)}
-.remaining{margin-left:auto;text-align:right;font-size:13px;font-weight:750}
-.remaining small{display:block;color:var(--muted);font-size:9px;font-weight:500}
-.bar{height:4px;background:#35374b;border-radius:10px;overflow:hidden;margin:9px 0}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue))}
-.providers{display:flex;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted)}
-.providers b{color:var(--text);font-weight:700}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.metric{background:#121421;border:1px solid #303348;border-radius:8px;padding:10px}
-.metric b{display:block;font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
-.metric span{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:11px}
-.line:last-child{border:0;padding-bottom:0}.line span{color:var(--muted)}.line b{font-variant-numeric:tabular-nums;text-align:right}
-.production{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.production div{padding:9px;background:#121421;border:1px solid #303348;border-radius:8px}
-.production b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
-.production span{display:block;font-size:9px;color:var(--muted)}
-.minor{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.7}
-footer{font-size:9px;color:var(--muted);margin-top:12px}
-#error{font-size:11px;color:#ffd9e0;background:#351d29;padding:9px;border-radius:8px}
-@media(max-width:420px){main{padding:18px 12px}.cost{font-size:26px}.metric{padding:8px}.metric b{font-size:21px}}
+:root{color-scheme:dark;--bg:#11121c;--panel:#1b1d2b;--line:#303348;--text:#f4f4fa;--muted:#a1a6ba;--purple:#b49aff;--blue:#83c6ff;--amber:#f0c36b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100% - 28px,560px);margin:0 auto;padding:30px 0 24px}
+header{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:800}
+h1{font-size:25px;letter-spacing:-.045em;margin:2px 0 0}
+.updated{font-size:10px;color:var(--muted);text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:11px}
+h2{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 13px}
+.money{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.spent{font-size:37px;line-height:1;font-weight:850;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.limit{font-size:13px;color:var(--muted)}
+.left{margin-left:auto;text-align:right;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.left small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.track{height:5px;border-radius:8px;background:#383a4d;margin:13px 0 11px;overflow:hidden}
+.track span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:8px}
+.providers{font-size:11px;color:var(--muted);display:flex;gap:6px 13px;flex-wrap:wrap}
+.providers b{color:var(--text);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#121421;border:1px solid #303348;border-radius:10px;padding:12px 10px}
+.stat b{display:block;font-size:25px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.output{padding:10px 11px;border-top:1px solid var(--line)}
+.output b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.output span{font-size:10px;color:var(--muted)}
+.summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.summary strong{color:var(--text);font-weight:700}
+#error{background:#351d29;color:#ffd9e0;border-radius:9px;padding:10px;font-size:12px;margin-bottom:10px}
+footer{font-size:10px;color:var(--muted);margin:13px 2px 0}
+@media(max-width:390px){main{padding-top:22px}.panel{padding:14px}.spent{font-size:32px}.stat{padding:10px 8px}.stat b{font-size:22px}}
 </style>
 </head>
 <body><main>
-<header><div><div class="brand">Editorial Engine</div><h1>Monitor</h1></div><div class="updated" id="updated">Caricamento…</div></header>
+<header>
+ <div><div class="brand">Editorial Engine</div><h1>Monitor</h1></div>
+ <div class="updated" id="updated">Caricamento…</div>
+</header>
 <div id="error" hidden></div>
 <section class="panel">
- <h2>Budget · <span id="month">—</span></h2>
- <div class="costline"><div class="cost" id="spend">—</div><div class="budget" id="budget">/ —</div><div class="remaining"><span id="left">—</span><small>disponibili</small></div></div>
- <div class="bar"><span id="bar"></span></div>
+ <h2>Budget mensile <span id="month">—</span></h2>
+ <div class="money">
+  <div class="spent" id="spend">—</div>
+  <div class="limit" id="budget">/ —</div>
+  <div class="left"><span id="left">—</span><small>ancora disponibili</small></div>
+ </div>
+ <div class="track"><span id="bar"></span></div>
  <div class="providers" id="providers"></div>
- <div class="minor" id="cost-notes"></div>
 </section>
 <section class="panel">
- <h2>Attività</h2>
- <div class="metrics">
-  <div class="metric"><b id="opportunities">—</b><span>Opportunità</span></div>
-  <div class="metric"><b id="queue">—</b><span>In coda</span></div>
-  <div class="metric"><b id="hold">—</b><span>Quality Gate HOLD</span></div>
+ <h2>Produzione</h2>
+ <div class="stats">
+  <div class="stat"><b id="queue">—</b><span>In lavorazione</span></div>
+  <div class="stat"><b id="hold">—</b><span>In verifica (HOLD)</span></div>
+  <div class="stat"><b id="opportunities">—</b><span>Opportunità</span></div>
  </div>
- <div class="line"><span>Pitch trovati / idee Mente Rock</span><b id="ideas">—</b></div>
- <div class="line"><span>HOLD da riesaminare</span><b id="hold-due">—</b></div>
- <div class="line"><span>Fonti verificate / claims</span><b id="evidence">—</b></div>
-</section>
-<section class="panel">
- <h2>Articoli e bozze</h2>
- <div class="production">
-  <div><b id="italy">—</b><span>Italia</span></div>
-  <div><b id="foreign">—</b><span>Estero</span></div>
-  <div><b id="loud">—</b><span>LOUD THEORY</span></div>
+ <div class="outputs">
+  <div class="output"><b id="italy">—</b><span>Italia</span></div>
+  <div class="output"><b id="foreign">—</b><span>Estero</span></div>
+  <div class="output"><b id="loud">—</b><span>LOUD THEORY</span></div>
  </div>
- <div class="minor" id="drafts">—</div>
+ <div class="summary">
+  <span><strong id="archive">—</strong> bozze archiviate</span>
+  <span><strong id="wordpress">—</strong> bozze WordPress</span>
+ </div>
 </section>
-<footer>Dati aggregati aggiornati automaticamente. Nessun titolo, contenuto, fonte individuale, modello o credenziale è esposto. Ogni pubblicazione richiede approvazione umana.</footer>
+<footer>Dati aggregati aggiornati automaticamente. Nessun titolo, contenuto o dettaglio delle fonti è pubblico. Le pubblicazioni richiedono sempre approvazione umana.</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v??"—",money=v=>v==null?"—":"$"+Number(v).toFixed(2);
-async function load(){try{
- const r=await fetch("./data.json",{cache:"no-store"});if(!r.ok)throw Error("Dati non disponibili");
- const d=await r.json(),e=d.editorial||{},m=d.monitor||{},c=m.costs||{},g=e.articles_produced_by_group||{},q=m.quality_gate_verdicts||{};
- set("updated","Aggiornato "+(d.generated_at||"—"));set("month",c.month||"mese corrente");
- set("spend",money(c.spend_usd));set("budget","/ "+money(c.monthly_budget_usd));set("left",money(c.remaining_budget_usd));
- $("bar").style.width=Math.max(0,Math.min(100,Number(c.usage_percent)||0))+"%";
- const p=$("providers");p.replaceChildren();for(const [name,v] of Object.entries(c.providers||{})){const s=document.createElement("span");s.append(document.createTextNode(name+" "));const b=document.createElement("b");b.textContent=money(v.spend_usd);s.append(b);p.append(s)}
- set("cost-notes",c.known_cost_events+" eventi contabilizzati · "+c.upper_bound_cost_events+" con massimale prudenziale · "+c.unknown_cost_events+" senza costo noto");
- set("opportunities",m.opportunities_total);set("queue",m.queue_active_count);set("hold",q.HOLD);
- set("ideas",(e.network_pitches_found??0)+" / "+(e.rock_ideas_generated??0));set("hold-due",m.hold_review_due_count);
- set("evidence",(m.sources_count??0)+" / "+(m.claims_count??0));
- set("italy",g.IT_OUTLET);set("foreign",g.EN_EXTERNAL);set("loud",g.LOUD_THEORY);
- set("drafts",(m.article_files_count??0)+" bozze archiviate · "+(m.wordpress_drafts??0)+" bozze WordPress");
- if(Number(c.usage_percent)>=80)$("spend").style.color="var(--amber)";
-}catch(err){$("error").hidden=false;set("error","Impossibile caricare il monitor: "+err.message)}}
+const $=id=>document.getElementById(id);
+const set=(id,value)=>$(id).textContent=value??"—";
+const money=value=>value==null?"—":"$"+Number(value).toFixed(2);
+async function load(){
+ try{
+  const response=await fetch("./data.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Dati non disponibili");
+  const data=await response.json();
+  const editorial=data.editorial||{},monitor=data.monitor||{},costs=monitor.costs||{};
+  const verdicts=monitor.quality_gate_verdicts||{},groups=editorial.articles_produced_by_group||{};
+  set("updated","Dati del "+(data.generated_at||"—"));
+  set("month",costs.month||"");
+  set("spend",money(costs.spend_usd));
+  set("budget","/ "+money(costs.monthly_budget_usd));
+  set("left",money(costs.remaining_budget_usd));
+  const usage=Math.max(0,Math.min(100,Number(costs.usage_percent)||0));
+  $("bar").style.width=usage+"%";
+  if(usage>=80)$("spend").style.color="var(--amber)";
+  const providers=$("providers");
+  for(const [name,provider] of Object.entries(costs.providers||{})){
+   const item=document.createElement("span");
+   const amount=document.createElement("b");
+   amount.textContent=money(provider.spend_usd);
+   item.append(document.createTextNode(name+" "),amount);
+   providers.append(item);
+  }
+  set("queue",monitor.queue_active_count);
+  set("hold",verdicts.HOLD);
+  set("opportunities",monitor.opportunities_total);
+  set("italy",groups.IT_OUTLET);
+  set("foreign",groups.EN_EXTERNAL);
+  set("loud",groups.LOUD_THEORY);
+  set("archive",monitor.article_files_count);
+  set("wordpress",monitor.wordpress_drafts);
+ }catch(error){
+  $("error").hidden=false;
+  set("error","Monitor non aggiornato: "+error.message);
+ }
+}
 load();
-</script></body></html>
+</script>
+</body>
+</html>
