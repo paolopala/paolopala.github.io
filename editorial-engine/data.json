@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "18/12/2026 16:30",
+  "generated_at": "18/12/2026 16:45",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -13,36 +13,40 @@
   "operations": {
     "month": "2026-12",
     "currency": "USD",
-    "spend_usd": 0.6163743,
-    "monthly_budget_usd": 2,
-    "remaining_usd": 1.3836257,
+    "spend_usd": 0.6766967,
+    "monthly_budget_usd": 1,
+    "remaining_usd": 0.3233033,
     "status": "OK",
     "engines": {
-      "tavily": {
-        "spend_usd": 0.136,
-        "models": [
-          "extract-advanced",
-          "search-basic"
-        ]
-      },
       "gemini": {
         "spend_usd": 0.4503743,
         "models": [
-          "gemini-3.1-flash-lite",
-          "gemini-3.5-flash-lite"
-        ]
-      },
-      "openai": {
-        "spend_usd": 0.03,
-        "models": [
-          "gpt-6-luna"
-        ]
+          "gemini-3.5-flash-lite",
+          "gemini-3.1-flash-lite"
+        ],
+        "enabled": true
       },
       "anthropic": {
         "spend_usd": 0,
         "models": [
           "claude-haiku-5-5"
-        ]
+        ],
+        "enabled": true
+      },
+      "openai": {
+        "spend_usd": 0.0903224,
+        "models": [
+          "gpt-6-luna"
+        ],
+        "enabled": false
+      },
+      "tavily": {
+        "spend_usd": 0.136,
+        "models": [
+          "search-basic",
+          "extract-advanced"
+        ],
+        "enabled": true
       }
     }
   },
