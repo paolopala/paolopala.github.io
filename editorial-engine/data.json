@@ -1,6 +1,6 @@
 {
-  "schema_version": 5,
-  "generated_at": "18/12/2026 21:45",
+  "schema_version": 6,
+  "generated_at": "18/12/2026 21:54",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -11,6 +11,44 @@
     }
   },
   "monitor": {
+    "costs": {
+      "month": "2026-12",
+      "currency": "USD",
+      "spend_usd": 1.4895243,
+      "monthly_budget_usd": 2.0,
+      "remaining_budget_usd": 0.5104757,
+      "usage_percent": 74.48,
+      "status": "OK",
+      "known_cost_events": 47,
+      "unknown_cost_events": 0,
+      "upper_bound_cost_events": 15,
+      "providers": {
+        "anthropic": {
+          "spend_usd": 0.0,
+          "budget_usd": 0.2,
+          "status": "OK"
+        },
+        "gemini": {
+          "spend_usd": 1.2075243,
+          "budget_usd": 1.4,
+          "status": "WARNING"
+        },
+        "openai": {
+          "spend_usd": 0.0,
+          "budget_usd": null,
+          "status": "NO_COST_PROVIDER"
+        },
+        "tavily": {
+          "spend_usd": 0.282,
+          "budget_usd": 0.4,
+          "status": "OK"
+        }
+      },
+      "pipeline_cycles_count": 0,
+      "pipeline_cycles_complete_count": 0,
+      "pipeline_cycles_incomplete_count": 0,
+      "average_complete_cycle_cost_usd": null
+    },
     "opportunities_total": 4,
     "opportunity_statuses": {
       "new": 4
@@ -55,8 +93,8 @@
     "source_details_exposed": false,
     "credentials_exposed": false,
     "usage_ledger_exposed": false,
-    "costs_exposed": false,
-    "provider_names_exposed": false,
+    "costs_exposed": true,
+    "provider_names_exposed": true,
     "model_names_exposed": false,
     "workflow_details_exposed": false,
     "individual_opportunity_details_exposed": false,
