@@ -26,6 +26,11 @@ h2{font-size:17px;margin:30px 0 12px}
 .value{font-size:clamp(34px,5vw,46px);font-weight:900;letter-spacing:-.05em;margin:8px 0 2px}
 .note{font-size:12px;color:var(--muted)}
 .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.engines{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.engine{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(25,26,45,.78);font-size:12px;color:var(--muted)}
+.engine strong{color:var(--text);font-weight:800}
+.engine small{display:block;color:var(--muted);font-size:11px}
 .group{padding:18px}
 .workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .step{padding:17px 18px;background:rgba(25,26,45,.78);border:1px solid var(--line);border-radius:14px}
@@ -38,7 +43,7 @@ h2{font-size:17px;margin:30px 0 12px}
 .portal .value{font-size:40px;margin:0}
 footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:11px}
 .error{padding:14px;border:1px solid #7a4351;background:#351d29;border-radius:12px;color:#ffd9e0}
-@media(max-width:620px){main{padding:26px 14px 42px}.groups,.workflow{grid-template-columns:1fr}.grid{gap:10px}.card{padding:17px;min-height:118px}}
+@media(max-width:620px){main{padding:26px 14px 42px}.groups,.workflow,.ops-grid{grid-template-columns:1fr}.grid{gap:10px}.card{padding:17px;min-height:118px}}
 </style>
 </head>
 <body>
@@ -73,7 +78,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 <article class="step"><div class="step-number">03 · Produzione</div><h3>Tre destinazioni</h3><p>Sviluppa articoli per testate italiane, pubblicazioni internazionali e LOUD THEORY.</p></article>
 </div>
 </section>
-<footer>Contatori aggregati e aggiornati automaticamente. Gli articoli sono conteggiati per progetto editoriale distinto: revisioni e copie trasferite su WordPress non generano conteggi aggiuntivi. Nessun titolo, contenuto, fonte, costo o dettaglio operativo viene esposto. La pubblicazione richiede sempre approvazione umana.</footer>
+<section>
+<h2>Spesa &amp; motori</h2>
+<div class="ops-grid">
+<article class="card"><div class="label">Spesa registrata · mese corrente</div><div class="value" id="spend">—</div><div class="note" id="budget-status">Budget mensile: —</div></article>
+<article class="card"><div class="label">Budget residuo</div><div class="value" id="remaining">—</div><div class="note" id="budget-total">Limite mensile: —</div></article>
+</div>
+<div class="engines" id="engines" aria-label="Motori e modelli utilizzati"></div>
+</section>
+<footer>Contatori e spesa aggregati. I motori e i modelli sono indicati in forma sintetica; nessun titolo, contenuto, fonte, credenziale, richiesta o dettaglio dei workflow viene esposto. La pubblicazione richiede sempre approvazione umana.</footer>
 </main>
 <script>
 const fmt=value=>value==null?"—":new Intl.NumberFormat("it-IT").format(value);
@@ -81,13 +94,22 @@ async function load(){
  try{
   const response=await fetch("./data.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Feed dati non disponibile ("+response.status+").");
-  const data=await response.json(),e=data.editorial||{},groups=e.articles_produced_by_group||{};
+  const data=await response.json(),e=data.editorial||{},groups=e.articles_produced_by_group||{},ops=data.operations||{};
   document.getElementById("updated").textContent="Aggiornato "+(data.generated_at||"data non disponibile")+" · Europe/Rome";
   document.getElementById("network-pitches").textContent=fmt(e.network_pitches_found);
   document.getElementById("rock-ideas").textContent=fmt(e.rock_ideas_generated);
   document.getElementById("articles-it").textContent=fmt(groups.IT_OUTLET);
   document.getElementById("articles-en").textContent=fmt(groups.EN_EXTERNAL);
   document.getElementById("articles-loud").textContent=fmt(groups.LOUD_THEORY);
+  const money=value=>value==null?"—":new Intl.NumberFormat("it-IT",{style:"currency",currency:ops.currency||"USD",maximumFractionDigits:3}).format(value);
+  document.getElementById("spend").textContent=money(ops.spend_usd);
+  document.getElementById("remaining").textContent=money(ops.remaining_usd);
+  document.getElementById("budget-status").textContent="Stato: "+(ops.status||"non disponibile");
+  document.getElementById("budget-total").textContent="Limite mensile: "+money(ops.monthly_budget_usd);
+  const engineBox=document.getElementById("engines");
+  const engines=Object.entries(ops.engines||{}).filter(([name,item])=>item.budget_usd>0||item.models?.length);
+  engineBox.innerHTML=engines.map(([name,item])=>'<span class="engine"><strong>'+name.toUpperCase()+'</strong><small>'+((item.models||[]).join(" · ")||"in attesa")+'</small></span>').join("");
+  if(!engines.length)engineBox.textContent="Dati motori non ancora disponibili.";
  }catch(error){
   const box=document.getElementById("load-error");box.hidden=false;box.className="error";box.textContent="Impossibile caricare i contatori: "+error.message;
  }
