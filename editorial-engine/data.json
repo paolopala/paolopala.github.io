@@ -1,6 +1,6 @@
 {
-  "schema_version": 4,
-  "generated_at": "18/12/2026 18:19",
+  "schema_version": 5,
+  "generated_at": "18/12/2026 21:45",
   "editorial": {
     "network_pitches_found": 4,
     "rock_ideas_generated": 2,
@@ -9,6 +9,45 @@
       "EN_EXTERNAL": 0,
       "LOUD_THEORY": 2
     }
+  },
+  "monitor": {
+    "opportunities_total": 4,
+    "opportunity_statuses": {
+      "new": 4
+    },
+    "article_files_count": 9,
+    "articles_in_database": 0,
+    "wordpress_drafts": 2,
+    "sources_count": 36,
+    "claims_count": 62,
+    "quality_gate_verdicts": {
+      "HOLD": 4,
+      "PASS": 0,
+      "CONDITIONAL": 0
+    },
+    "writer_authorized_count": 0,
+    "queue_active_count": 10,
+    "queue_workflow_statuses": {
+      "new": 10
+    },
+    "queue_classifications": {
+      "research_queue": 1,
+      "blocked_evidence": 3
+    },
+    "discovery_classifications": {
+      "human_review_required": 2
+    },
+    "hold_statuses": {
+      "not_on_hold": 10
+    },
+    "hold_review_due_count": 0,
+    "pitch_statuses": {},
+    "submission_statuses": {},
+    "report_health": {
+      "CURRENT": 8,
+      "STALE": 1
+    },
+    "report_families_monitored": 9
   },
   "privacy": {
     "aggregate_only": true,
@@ -19,6 +58,8 @@
     "costs_exposed": false,
     "provider_names_exposed": false,
     "model_names_exposed": false,
-    "workflow_details_exposed": false
+    "workflow_details_exposed": false,
+    "individual_opportunity_details_exposed": false,
+    "individual_pitch_details_exposed": false
   }
 }
