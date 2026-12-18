@@ -58,6 +58,7 @@ async function load(){
   const ec=document.getElementById("editorial-cards");
   addCard(ec,"Opportunità",fmt(e.opportunities),"Nel database editoriale");
   addCard(ec,"Bozze archiviate",fmt(e.drafts_archived),"File articolo Markdown");
+  addCard(ec,"Bozze WordPress",fmt(e.wordpress_drafts),"Private su LOUD THEORY");
   addCard(ec,"Articoli registrati",fmt(e.articles_registered),"Nel database");
   addCard(ec,"PASS Quality Gate",fmt(e.quality_gate_pass),fmt(e.writer_authorized)+" autorizzazioni Writer");
   addCard(ec,"Fonti Source Vault",fmt(e.sources),"Record conservati");

@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "18/12/2026 15:48",
+  "generated_at": "18/12/2026 16:02",
   "currency": "USD",
   "editorial": {
     "opportunities": 4,
     "drafts_archived": 9,
+    "wordpress_drafts": 2,
     "articles_registered": 0,
     "quality_gate_pass": 0,
     "writer_authorized": 0,
@@ -24,7 +25,7 @@
     "missing_reports": 0,
     "usage_events": 18,
     "automation_enabled": false,
-    "editorial_pipeline_enabled": false
+    "editorial_pipeline_enabled": true
   },
   "budget": {
     "month": "2026-12",
