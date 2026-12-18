@@ -112,7 +112,7 @@ async function load(){
   engines.forEach(([name,item])=>{
    const chip=document.createElement("span");chip.className="engine";
    const strong=document.createElement("strong");strong.textContent=name.toUpperCase();
-   const small=document.createElement("small");small.textContent=(item.models||[]).join(" · ")+" · "+money(item.spend_usd);
+   const small=document.createElement("small");small.textContent=(item.models||[]).join(" · ")+" · "+money(item.spend_usd)+(item.enabled===false?" · in pausa":"");
    chip.append(strong,small);engineBox.append(chip);
   });
   if(!engines.length)engineBox.textContent="Dati motori non ancora disponibili.";
