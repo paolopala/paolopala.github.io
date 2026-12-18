@@ -73,15 +73,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 <section>
 <h2>Dalla scoperta alla storia</h2>
 <div class="workflow">
-<article class="step"><div class="step-number">01 · Scoperta</div><h3>Scouting esterno</h3><p>Intercetta temi, notizie e opportunità editoriali che possono diventare proposte concrete.</p></article>
-<article class="step"><div class="step-number">02 · Ideazione</div><h3>Mente Rock</h3><p>Elabora angoli originali, connessioni culturali e idee nate dalla ricerca editoriale.</p></article>
-<article class="step"><div class="step-number">03 · Produzione</div><h3>Tre destinazioni</h3><p>Sviluppa articoli per testate italiane, pubblicazioni internazionali e LOUD THEORY.</p></article>
+<article class="step"><div class="step-number">01 · Scoperta</div><h3>Scouting esterno</h3><p>Temi, notizie e opportunità.</p></article>
+<article class="step"><div class="step-number">02 · Ideazione</div><h3>Mente Rock</h3><p>Angoli originali e idee culturali.</p></article>
+<article class="step"><div class="step-number">03 · Produzione</div><h3>Tre destinazioni</h3><p>Articoli per tre destinazioni editoriali.</p></article>
 </div>
 </section>
 <section>
 <h2>Spesa &amp; motori</h2>
 <div class="ops-grid">
-<article class="card"><div class="label">Spesa registrata · mese corrente</div><div class="value" id="spend">—</div><div class="note" id="budget-status">Budget mensile: —</div></article>
+<article class="card"><div class="label">Spesa contabilizzata · mese corrente</div><div class="value" id="spend">—</div><div class="note" id="budget-status">Budget mensile: —</div></article>
 <article class="card"><div class="label">Budget residuo</div><div class="value" id="remaining">—</div><div class="note" id="budget-total">Limite mensile: —</div></article>
 </div>
 <div class="engines" id="engines" aria-label="Motori e modelli utilizzati"></div>
@@ -101,18 +101,18 @@ async function load(){
   document.getElementById("articles-it").textContent=fmt(groups.IT_OUTLET);
   document.getElementById("articles-en").textContent=fmt(groups.EN_EXTERNAL);
   document.getElementById("articles-loud").textContent=fmt(groups.LOUD_THEORY);
-  const money=value=>value==null?"—":new Intl.NumberFormat("it-IT",{style:"currency",currency:ops.currency||"USD",maximumFractionDigits:3}).format(value);
+  const money=value=>value==null?"—":new Intl.NumberFormat("it-IT",{style:"currency",currency:ops.currency||"USD",maximumFractionDigits:2}).format(value);
   document.getElementById("spend").textContent=money(ops.spend_usd);
   document.getElementById("remaining").textContent=money(ops.remaining_usd);
-  document.getElementById("budget-status").textContent="Stato: "+(ops.status||"non disponibile");
-  document.getElementById("budget-total").textContent="Limite mensile: "+money(ops.monthly_budget_usd);
+  document.getElementById("budget-status").textContent="Budget mensile: "+money(ops.monthly_budget_usd)+" · "+(ops.status||"non disponibile");
+  document.getElementById("budget-total").textContent="Residuo dopo la spesa registrata";
   const engineBox=document.getElementById("engines");
   const engines=Object.entries(ops.engines||{}).filter(([name,item])=>item.budget_usd>0||item.models?.length);
   engineBox.replaceChildren();
   engines.forEach(([name,item])=>{
    const chip=document.createElement("span");chip.className="engine";
    const strong=document.createElement("strong");strong.textContent=name.toUpperCase();
-   const small=document.createElement("small");small.textContent=(item.models||[]).join(" · ")||"in attesa";
+   const small=document.createElement("small");small.textContent=(item.models||[]).join(" · ")+" · "+money(item.spend_usd);
    chip.append(strong,small);engineBox.append(chip);
   });
   if(!engines.length)engineBox.textContent="Dati motori non ancora disponibili.";
