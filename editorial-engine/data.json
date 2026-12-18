@@ -82,8 +82,7 @@
     "pitch_statuses": {},
     "submission_statuses": {},
     "report_health": {
-      "CURRENT": 8,
-      "STALE": 1
+      "CURRENT": 9
     },
     "report_families_monitored": 9
   },
