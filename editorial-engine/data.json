@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "18/12/2026 15:47",
+  "generated_at": "18/12/2026 15:48",
   "currency": "USD",
   "editorial": {
     "opportunities": 4,
@@ -17,7 +17,7 @@
     "submissions": 0
   },
   "operations": {
-    "workflow_count": 40,
+    "workflow_count": 41,
     "reports_available": 9,
     "reports_total": 9,
     "stale_reports": 0,
