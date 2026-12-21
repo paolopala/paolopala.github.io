@@ -89,6 +89,16 @@ footer{font-size:12px;line-height:1.5;color:var(--muted);margin:16px 3px 0}
  <div class="track"><span id="bar"></span></div>
  <div class="providers" id="providers"></div>
 </section>
+<section class="panel">
+ <h2>GitHub Actions</h2>
+ <div class="tiles">
+  <div class="tile hold"><b id="actions-used">—</b><span>Minuti utilizzati su 2.000</span></div>
+  <div class="tile"><b id="actions-left">—</b><span>Minuti residui</span></div>
+  <div class="tile"><b id="actions-reset">—</b><span>Reset mensile</span></div>
+  <div class="tile"><b id="actions-blocked">—</b><span>Budget extra</span></div>
+ </div>
+ <p class="note" id="actions-status" style="margin:12px 2px 0">—</p>
+</section>
 <footer>Dati aggregati aggiornati automaticamente. Nessun titolo, contenuto o dettaglio delle fonti è pubblico. Le pubblicazioni richiedono sempre approvazione umana.</footer>
 </main>
 <script>
@@ -101,7 +111,7 @@ async function load(){
   if(!response.ok)throw Error("Dati non disponibili");
   const data=await response.json();
   const editorial=data.editorial||{},monitor=data.monitor||{},costs=monitor.costs||{};
-  const verdicts=monitor.quality_gate_verdicts||{},groups=editorial.articles_produced_by_group||{};
+  const verdicts=monitor.quality_gate_verdicts||{},groups=editorial.articles_produced_by_group||{},actions=monitor.actions||{};
   const italy=Number(groups.IT_OUTLET)||0,foreign=Number(groups.EN_EXTERNAL)||0,loud=Number(groups.LOUD_THEORY)||0;
   set("updated","Aggiornato "+(data.generated_at||"—"));
   set("found",editorial.network_pitches_found);
@@ -116,11 +126,17 @@ async function load(){
   set("spend",money(costs.spend_usd));
   set("budget","/ "+money(costs.monthly_budget_usd));
   set("left",money(costs.remaining_budget_usd));
+  set("budgetStatus",costs.status==="LIMIT"?"Limite mensile raggiunto; ulteriori chiamate a pagamento devono restare bloccate.":"Stato budget: "+(costs.status||"—"));
   const usage=Math.max(0,Math.min(100,Number(costs.usage_percent)||0));
   $("bar").style.width=usage+"%";
   if(usage>=80)$("spend").style.color="var(--amber)";
   const providers=$("providers");
   providers.replaceChildren();
+  set("actions-used",actions.used_minutes==null?"—":Number(actions.used_minutes).toLocaleString("it-IT"));
+  set("actions-left",actions.remaining_minutes==null?"—":Number(actions.remaining_minutes).toLocaleString("it-IT"));
+  set("actions-reset",actions.reset_date||"—");
+  set("actions-blocked",actions.additional_usage_blocked?"Bloccato":"Non bloccato");
+  set("actions-status",actions.status==="LIMIT_REACHED_OR_EXCEEDED"?"Quota mensile esaurita. Gli utilizzi aggiuntivi sono bloccati fino al reset.":"Stato Actions: "+(actions.status||"non disponibile"));
   for(const [name,provider] of Object.entries(costs.providers||{})){
    const item=document.createElement("div");item.className="provider";
    const label=document.createElement("span");const amount=document.createElement("b");
