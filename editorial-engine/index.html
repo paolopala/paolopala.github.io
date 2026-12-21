@@ -22,6 +22,7 @@ h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 .pitch{min-height:130px;border-radius:14px;padding:17px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
 .pitch b{font-size:clamp(42px,12vw,54px);line-height:1;font-weight:850;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .pitch span{font-size:14px;color:var(--muted);line-height:1.25}
+.pitch small{font-size:11px;color:var(--muted);line-height:1.25}
 .pitch.found b{color:var(--blue)}.pitch.generated b{color:var(--purple)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{min-height:108px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
@@ -61,7 +62,7 @@ footer{font-size:12px;line-height:1.5;color:var(--muted);margin:16px 3px 0}
  <h2>Idee e pitch</h2>
  <div class="pitches">
   <div class="pitch found"><b id="found">—</b><span>Trovati dalla rete</span></div>
-  <div class="pitch generated"><b id="generated">—</b><span>Generati dalla Mente Rock</span></div>
+  <div class="pitch generated"><b id="generated">—</b><span>Generati dalla Mente Rock</span><small id="generated-detail">—</small></div>
  </div>
 </section>
 <section class="panel">
@@ -117,6 +118,9 @@ async function load(){
   set("updated","Aggiornato "+(data.generated_at||"—"));
   set("found",editorial.network_pitches_found);
   set("generated",editorial.rock_ideas_generated);
+  set("generated-detail",Number.isFinite(Number(editorial.manual_feed_ideas))&&Number.isFinite(Number(editorial.legacy_brain_ideas))
+   ? Number(editorial.manual_feed_ideas)+" dal feed Gemini · "+Number(editorial.legacy_brain_ideas)+" ipotesi storiche"
+   : "Dettaglio non disponibile");
   set("queue",monitor.queue_active_count);
   set("hold",verdicts.HOLD);
   set("articles",italy+foreign+loud);

@@ -1,14 +1,16 @@
 {
   "schema_version": 6,
-  "generated_at": "21/12/2026 · aggiornamento manuale",
+  "generated_at": "21/12/2026 14:33",
   "editorial": {
     "network_pitches_found": 4,
-    "rock_ideas_generated": 2,
+    "rock_ideas_generated": 12,
     "articles_produced_by_group": {
       "IT_OUTLET": 1,
       "EN_EXTERNAL": 0,
       "LOUD_THEORY": 2
-    }
+    },
+    "manual_feed_ideas": 10,
+    "legacy_brain_ideas": 2
   },
   "monitor": {
     "costs": {
