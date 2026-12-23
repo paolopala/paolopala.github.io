@@ -266,6 +266,70 @@
       min-height: 125px;
     }
 
+    .loud-theory {
+      position: relative;
+      overflow: hidden;
+      margin-top: 2.4rem;
+      padding: 1.7rem;
+      border: 1px solid rgba(167, 139, 250,  0.42);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.18), transparent 38%),
+        linear-gradient(135deg, rgba(91, 33, 182, 0.28), rgba(18, 21, 30, 0.96) 62%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .loud-theory .feature-label {
+      color: #c4b5fd;
+    }
+
+    .loud-theory h2 {
+      margin: 0.35rem 0 0.8rem;
+      color: #ffffff;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+    }
+
+    .loud-theory h2::after {
+      background: linear-gradient(90deg, rgba(167, 139, 250, 0.55), transparent);
+    }
+
+    .loud-theory .section-intro {
+      color: #dbeafe;
+      max-width: 620px;
+      line-height: 1.65;
+      margin: 0.3rem 0 1.15rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      border: 1px solid rgba(196, 181, 253, 0.65);
+      border-radius: 999px;
+      background: linear-gradient(110deg, #6d28d9, #2563eb);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .text-link:hover,
+    .text-link:focus-visible {
+      color: #ffffff;
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.38);
+      outline: 2px solid rgba(191, 219, 254, 0.8);
+      outline-offset: 3px;
+    }
+
     .feature-label {
       color: var(--accent-light);
       font-size: 0.7rem;
@@ -567,24 +631,6 @@
       </div>
       <div class="card-desc en">
         The exclusive interview: when the guitar speaks to the soul
-      </div>
-    </a>
-
-    <a href="https://www.musicattitude.it/author/paolo-pala/"
-      class="card feature-card"
-      target="_blank" rel="noopener">
-      <div>
-        <div class="feature-label">MusicAttitude · Archive</div>
-        <div class="card-title">
-          <span class="it">Altre interviste e conversazioni</span>
-          <span class="en">More interviews and conversations</span>
-        </div>
-      </div>
-      <div class="card-desc it">
-        Consulta l'archivio autore per scoprire gli altri lavori pubblicati.
-      </div>
-      <div class="card-desc en">
-        Explore the author archive for more published work.
       </div>
     </a>
 
